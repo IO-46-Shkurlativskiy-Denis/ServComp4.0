@@ -1,0 +1,26 @@
+meta {
+  name: Filter Records
+  type: http
+  seq: 2
+}
+
+get {
+  url: http://127.0.0.1:8081/record?user_id={{user1_id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{auditor_token}}
+}
+
+params:query {
+  user_id: {{user1_id}}
+}
+
+tests {
+  test("Auditor filters records for any user with 200", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody()).to.be.an("array");
+  });
+}

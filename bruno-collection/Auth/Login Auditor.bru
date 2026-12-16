@@ -1,0 +1,28 @@
+meta {
+  name: Login Auditor
+  type: http
+  seq: 4
+}
+
+post {
+  url: http://127.0.0.1:8081/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "auditor_user",
+    "password": "AuditorPassword123!"
+  }
+}
+
+tests {
+  test("Auditor receives Bearer token with auditor role", function() {
+    expect(res.getStatus()).to.equal(200);
+    const body = res.getBody();
+    expect(body.access_token).to.be.a("string");
+    expect(body.role).to.equal("auditor");
+    bru.setVar("auditor_token", body.access_token);
+  });
+}

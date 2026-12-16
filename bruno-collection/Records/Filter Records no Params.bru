@@ -1,0 +1,22 @@
+meta {
+  name: Filter Records no Params
+  type: http
+  seq: 4
+}
+
+get {
+  url: http://127.0.0.1:8081/record
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{user_token}}
+}
+
+tests {
+  test("Status code is 400", function() {
+    expect(res.getStatus()).to.equal(400);
+    expect(res.getBody().error).to.equal("invalid_request");
+  });
+}

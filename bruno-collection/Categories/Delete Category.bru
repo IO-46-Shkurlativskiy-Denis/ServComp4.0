@@ -1,0 +1,21 @@
+meta {
+  name: Delete Category (Admin)
+  type: http
+  seq: 3
+}
+
+delete {
+  url: http://127.0.0.1:8081/category/{{personal_cat_id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}
+
+tests {
+  test("Admin deletes category with 200 or 409 if referenced", function() {
+    expect([200, 409]).to.include(res.getStatus());
+  });
+}

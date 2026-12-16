@@ -1,0 +1,28 @@
+meta {
+  name: User Forbidden Global Category
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://127.0.0.1:8081/category/global
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{user_token}}
+}
+
+body:json {
+  {
+    "name": "Заборонена глобальна"
+  }
+}
+
+tests {
+  test("Regular user gets 403 Forbidden on global category creation", function() {
+    expect(res.getStatus()).to.equal(403);
+    expect(res.getBody().error).to.equal("forbidden");
+  });
+}

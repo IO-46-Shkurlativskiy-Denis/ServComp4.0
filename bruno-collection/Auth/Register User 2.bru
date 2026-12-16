@@ -1,0 +1,29 @@
+meta {
+  name: Register User 2
+  type: http
+  seq: 5
+}
+
+post {
+  url: http://127.0.0.1:8081/register
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "second_user",
+    "password": "StrongPassword123!"
+  }
+}
+
+tests {
+  test("Status is 201 and user2_id is saved", function() {
+    expect(res.getStatus()).to.equal(201);
+    const body = res.getBody();
+    expect(body.id).to.be.a("number");
+    expect(body.role).to.equal("user");
+    bru.setVar("user2_id", body.id);
+    bru.setVar("user2_name", body.name);
+  });
+}

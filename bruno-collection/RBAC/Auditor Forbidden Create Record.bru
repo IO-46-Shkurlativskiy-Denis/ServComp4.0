@@ -1,0 +1,30 @@
+meta {
+  name: Auditor Forbidden Create Record
+  type: http
+  seq: 4
+}
+
+post {
+  url: http://127.0.0.1:8081/record
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{auditor_token}}
+}
+
+body:json {
+  {
+    "user_id": {{user1_id}},
+    "category_id": {{global_cat_id}},
+    "amount": 25.00
+  }
+}
+
+tests {
+  test("Auditor gets 403 Forbidden on write operation", function() {
+    expect(res.getStatus()).to.equal(403);
+    expect(res.getBody().error).to.equal("forbidden");
+  });
+}

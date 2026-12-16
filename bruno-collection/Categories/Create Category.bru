@@ -1,0 +1,31 @@
+meta {
+  name: Create Personal Category
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://127.0.0.1:8081/category
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{user_token}}
+}
+
+body:json {
+  {
+    "name": "Категорія 1",
+    "user_id": {{user1_id}}
+  }
+}
+
+tests {
+  test("User creates own personal category with 201", function() {
+    expect(res.getStatus()).to.equal(201);
+    const body = res.getBody();
+    expect(body.scope).to.equal("personal");
+    bru.setVar("personal_cat_id", body.id);
+  });
+}

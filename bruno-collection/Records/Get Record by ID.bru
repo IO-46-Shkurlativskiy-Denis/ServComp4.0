@@ -1,0 +1,22 @@
+meta {
+  name: Get Record by ID
+  type: http
+  seq: 3
+}
+
+get {
+  url: http://127.0.0.1:8081/record/{{record_id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{user_token}}
+}
+
+tests {
+  test("User views own record with 200", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().id).to.equal(Number(bru.getVar("record_id")));
+  });
+}

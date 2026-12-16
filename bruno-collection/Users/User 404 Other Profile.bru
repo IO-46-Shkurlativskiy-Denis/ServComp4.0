@@ -1,0 +1,22 @@
+meta {
+  name: User Cannot View Other Profile (404)
+  type: http
+  seq: 3
+}
+
+get {
+  url: http://127.0.0.1:8081/user/{{user2_id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{user_token}}
+}
+
+tests {
+  test("Regular user gets 404 Not Found on another user profile", function() {
+    expect(res.getStatus()).to.equal(404);
+    expect(res.getBody().error).to.equal("not_found");
+  });
+}

@@ -1,0 +1,28 @@
+meta {
+  name: Login User
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://127.0.0.1:8081/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "{{user1_name}}",
+    "password": "StrongPassword123!"
+  }
+}
+
+tests {
+  test("Status is 200 and JWT access_token is stored", function() {
+    expect(res.getStatus()).to.equal(200);
+    const body = res.getBody();
+    expect(body.access_token).to.be.a("string");
+    expect(body.role).to.equal("user");
+    bru.setVar("user_token", body.access_token);
+  });
+}

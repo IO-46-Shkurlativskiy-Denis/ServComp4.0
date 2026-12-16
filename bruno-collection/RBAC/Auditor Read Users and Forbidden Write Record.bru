@@ -1,0 +1,22 @@
+meta {
+  name: Auditor Read Users
+  type: http
+  seq: 3
+}
+
+get {
+  url: http://127.0.0.1:8081/users
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{auditor_token}}
+}
+
+tests {
+  test("Auditor can read users list with 200", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody()).to.be.an("array");
+  });
+}

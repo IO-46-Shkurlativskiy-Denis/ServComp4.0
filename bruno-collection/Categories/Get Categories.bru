@@ -1,0 +1,26 @@
+meta {
+  name: Get Categories
+  type: http
+  seq: 2
+}
+
+get {
+  url: http://127.0.0.1:8081/category?user_id={{user1_id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{user_token}}
+}
+
+params:query {
+  user_id: {{user1_id}}
+}
+
+tests {
+  test("User sees global and own personal categories", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody()).to.be.an("array");
+  });
+}

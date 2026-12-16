@@ -1,0 +1,21 @@
+meta {
+  name: Delete Record
+  type: http
+  seq: 5
+}
+
+delete {
+  url: http://127.0.0.1:8081/record/{{record_id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{user_token}}
+}
+
+tests {
+  test("User deletes own record with 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

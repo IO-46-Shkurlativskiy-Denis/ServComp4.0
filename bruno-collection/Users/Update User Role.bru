@@ -1,0 +1,28 @@
+meta {
+  name: Update User Role (Admin)
+  type: http
+  seq: 4
+}
+
+patch {
+  url: http://127.0.0.1:8081/user/{{user2_id}}/role
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}
+
+body:json {
+  {
+    "role": "auditor"
+  }
+}
+
+tests {
+  test("Admin updates user role with 200", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().role).to.equal("auditor");
+  });
+}
